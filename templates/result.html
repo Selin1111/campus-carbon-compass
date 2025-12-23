@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Carbon Footprint</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .result-card {
+            width: 480px;
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+            text-align: center;
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 42px;
+            font-weight: bold;
+            margin: 25px 0;
+            animation: pop 0.6s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); }
+            100% { transform: scale(1); }
+        }
+
+        .status {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .low {
+            color: #2ecc71;
+        }
+
+        .medium {
+            color: #f1c40f;
+        }
+
+        .high {
+            color: #e74c3c;
+        }
+
+        .info-box {
+            background: rgba(255,255,255,0.15);
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        ul {
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 12px;
+            opacity: 0.75;
+        }
+    </style>
+</head>
+
+<body>
+<div class="result-card">
+    <h1>🌍 Your Carbon Footprint</h1>
+
+    <div class="score">
+        {{ carbon }} kg CO₂ / day
+    </div>
+
+    {% if carbon < 5 %}
+        <div class="status low">🌿 Low Emission</div>
+        <div class="info-box">
+            <b>Great job!</b> Your daily activities have a minimal impact on the environment.
+            <ul>
+                <li>✔ Sustainable travel habits</li>
+                <li>✔ Efficient electricity usage</li>
+                <li>✔ Eco-friendly lifestyle</li>
+            </ul>
+        </div>
+
+    {% elif carbon < 10 %}
+        <div class="status medium">⚠️ Medium Emission</div>
+        <div class="info-box">
+            Your carbon footprint is around the <b>average student level</b>.
+            <ul>
+                <li>🚍 Prefer public transport</li>
+                <li>💡 Switch off unused devices</li>
+                <li>🌱 Try reducing energy consumption</li>
+            </ul>
+        </div>
+
+    {% else %}
+        <div class="status high">🔴 High Emission</div>
+        <div class="info-box">
+            Your daily habits contribute to a <b>high carbon footprint</b>.
+            <ul>
+                <li>🚶 Reduce vehicle usage</li>
+                <li>🔌 Limit high-power appliances</li>
+                <li>🌍 Adopt greener alternatives</li>
+            </ul>
+        </div>
+    {% endif %}
+
+    <a href="/">🔄 Recalculate</a>
+
+    <div class="note">
+        This result is an estimated value for awareness and educational purposes
+    </div>
+</div>
+</body>
+</html>

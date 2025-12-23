@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Carbon Compass</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(120deg, #1f4037, #99f2c8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-card {
+            width: 440px;
+            padding: 40px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            color: #143203;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.85;
+            margin-bottom: 35px;
+        }
+
+        .section {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        small {
+            display: block;
+            font-size: 12px;
+            opacity: 0.75;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #999999;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4b2ecc, #2788ae);
+            color: #ffffff;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="glass-card">
+        <h1>🌍 Campus Carbon Compass</h1>
+        <div class="subtitle">
+            A smart estimator to understand your daily<br>
+            carbon footprint as a student
+        </div>
+
+        <form method="post">
+
+            <div class="section">
+                <label>Daily travel distance</label>
+                <small>Walking: 1–2 km • Bus: 5–15 km • Bike/Car: 10–40 km</small>
+                <input type="number" name="travel" placeholder="Enter distance in km" required>
+            </div>
+
+            <div class="section">
+                <label>Daily electricity usage</label>
+                <small>Select the option closest to your usage</small>
+                <select name="electricity" required>
+                    <option value="2.5">Low – Fan, lights, phone (2–3 units)</option>
+                    <option value="5">Medium – Laptop + fan + lights (4–6 units)</option>
+                    <option value="8">High – AC or heavy usage (7–10 units)</option>
+                </select>
+            </div>
+
+            <div class="section">
+                <label>Food habit</label>
+                <select name="food">
+                    <option value="0">Vegetarian</option>
+                    <option value="1">Mixed / Non-Vegetarian</option>
+                </select>
+            </div>
+
+            <button type="submit">Calculate My Footprint</button>
+        </form>
+
+        <div class="footer">
+            This estimate is for awareness and educational purposes
+        </div>
+    </div>
+</body>
+</html>
